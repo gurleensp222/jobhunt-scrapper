@@ -1,0 +1,11 @@
+service-account-key.json
+*.env
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+logs/
+*.log
+.DS_Store
+run_summary.txt

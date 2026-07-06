@@ -1,0 +1,12 @@
+python-jobspy
+pandas
+gspread
+google-auth
+google-auth-oauthlib
+pydantic
+tls-client
+requests
+markdownify
+regex
+beautifulsoup4
+numpy
