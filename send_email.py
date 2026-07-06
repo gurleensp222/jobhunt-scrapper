@@ -1,5 +1,4 @@
-python3 << 'PYEOF'
-content = '''"""Send email summary from GitHub Actions."""
+"""Send email summary from GitHub Actions."""
 import smtplib
 import os
 import sys
@@ -21,7 +20,7 @@ def send_summary(subject, body):
         server.starttls()
         server.login(SENDER, APP_PASSWORD)
         server.send_message(msg)
-    print(f"Email sent to {RECIPIENT}")
+    print("Email sent to " + RECIPIENT)
 
 if __name__ == "__main__":
     subject = sys.argv[1] if len(sys.argv) > 1 else "Job Hunt Update"
@@ -33,10 +32,3 @@ if __name__ == "__main__":
         body = sys.stdin.read() or "No summary available."
 
     send_summary(subject, body)
-'''
-
-with open("send_email.py", "w") as f:
-    f.write(content)
-
-print(f"✅ send_email.py created ({len(content)} bytes)")
-PYEOF
