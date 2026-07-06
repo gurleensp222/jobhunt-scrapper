@@ -168,9 +168,9 @@ def process_and_write(job_list, person, tab_name):
         ])
 
     ws = sheet.worksheet(tab_name)
-    start_row = next_empty_row(ws)
-    ws.update(range_name="A" + str(start_row), values=rows, value_input_option="USER_ENTERED")
-    print("   Wrote " + str(after_sheet_dedup) + " new rows to " + tab_name + " starting at row " + str(start_row))
+    # Insert new rows at the top (right after header row 1)
+    ws.insert_rows(rows, row=2, value_input_option="USER_ENTERED")
+    print("   Wrote " + str(after_sheet_dedup) + " new rows to " + tab_name + " at the top")
     return after_sheet_dedup, jd_present
 
 g_count, g_jd = process_and_write(gurleen_all, "Gurleen", GURLEEN_TAB)
